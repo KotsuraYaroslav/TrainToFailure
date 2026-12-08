@@ -20,7 +20,10 @@ public record UserRegistrationDto(
         @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
         @NotBlank
         @Size(min=6, message = "Пароль повинен бути довше ніж 6 символів")
-        String password
+        String password,
+
+        @NotBlank
+        String adress
 ) {
 
 }

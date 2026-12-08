@@ -23,7 +23,7 @@ public class SecurityConfig {
     private final JwtFIlter jwtFIlter;
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public PasswordEncoder passwordEncoder()  {
         return new BCryptPasswordEncoder();
     }
 
@@ -34,7 +34,9 @@ public class SecurityConfig {
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/user/register", "/order/**", "/products/**", "/user/login").permitAll())
+                        .requestMatchers("/user/register", "/order/**", "/products/**", "/user/login").permitAll()
+                        .anyRequest().authenticated()
+                )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtFIlter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

@@ -22,6 +22,7 @@ public class JwtService {
     @Value("RYuTzY4cBCE7DWNoVnsNGU48Q9Xn7z6TIgcKgZaUY8q")
     private String jwtSecret;
 
+
     public JwtAuthenticationDto generateAuthToken(String email){
         JwtAuthenticationDto jwtDto = new JwtAuthenticationDto();
         jwtDto.setToken(generateJwtToken(email));
