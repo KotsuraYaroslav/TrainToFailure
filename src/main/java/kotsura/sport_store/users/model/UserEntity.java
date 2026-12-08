@@ -22,20 +22,23 @@ public class UserEntity {
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
-
     @Column(name = "password")
     private String password;
+
+    @Column(name = "adress")
+    private String adress;
 
     public UserEntity() {
     }
 
-    public UserEntity(Long id, String name, String surname, String email, UserRole role, String password) {
+    public UserEntity(Long id, String name, String surname, String email, UserRole role, String password, String adress) {
         this.id = id;
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.role = role;
         this.password = password;
+        this.adress = adress;
     }
 
     public String getName() {
@@ -85,6 +88,14 @@ public class UserEntity {
 
     public Long getId() {
         return id;
+    }
+
+    public String getAdress() {
+        return adress;
+    }
+
+    public void setAdress(String adress) {
+        this.adress = adress;
     }
 
 }

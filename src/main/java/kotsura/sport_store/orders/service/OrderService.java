@@ -89,7 +89,7 @@ public class OrderService {
         repository.deleteById(id);
     }
     // Перекладывает из БД формата в DTO формат для фронта
-    private OrderDto toDomainOrder(OrderEntity order){
+    public OrderDto toDomainOrder(OrderEntity order){
         List<OrderItemsDto> itemsDto = order.getItems().stream()
                 .map(item -> new OrderItemsDto(
                         item.getProductId(),
