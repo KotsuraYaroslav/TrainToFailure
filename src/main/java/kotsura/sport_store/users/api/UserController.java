@@ -1,6 +1,7 @@
 package kotsura.sport_store.users.api;
 
 import jakarta.validation.Valid;
+import kotsura.sport_store.users.api.dto.UserLoginDto;
 import kotsura.sport_store.users.api.dto.UserRegistrationDto;
 import kotsura.sport_store.users.service.UserService;
 import org.slf4j.Logger;
@@ -30,6 +31,14 @@ public class UserController {
     ){
         log.info("Log called method Register");
         return ResponseEntity.ok(userService.RegistrateUser(userToRegistrate));
+    }
+    @PostMapping("login")
+    public ResponseEntity<UserLoginDto> Login(
+            @Valid
+            @RequestBody UserLoginDto userToLogin
+    ){
+        log.info("Log called method Register");
+        return ResponseEntity.ok(userService.LoginUser(userToLogin));
     }
 
 }
