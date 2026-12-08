@@ -1,34 +1,33 @@
 package kotsura.sport_store.orders.service;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.NoSuchElementException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import kotsura.sport_store.orders.api.dto.OrderDto;
 import kotsura.sport_store.orders.api.dto.OrderItemsDto;
 import kotsura.sport_store.orders.api.dto.OrderStatus;
 import kotsura.sport_store.orders.model.OrderEntity;
 import kotsura.sport_store.orders.model.OrderItem;
 import kotsura.sport_store.orders.repository.OrderRepository;
+import kotsura.sport_store.products.model.ProductEntity;
+import kotsura.sport_store.products.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 
 @Service
 public class OrderService {
     private final OrderRepository repository;
+    private final ProductRepository productRepository;
 
-    public OrderService(OrderRepository repository){
+    public OrderService(OrderRepository repository, ProductRepository productRepository){
         this.repository = repository;
+        this.productRepository = productRepository;
     }
+
 
     public List<OrderDto> findAllOrders()  {
         List<OrderEntity> allEntities = repository.findAll();
-
         return allEntities.stream().map(this::toDomainOrder).toList();
     }
 
@@ -121,5 +120,26 @@ public class OrderService {
                 ))
                 .toList();
         return orderItems;
+    }
+
+    @Transactional
+    public OrderDto cancelOrder(Long id) {
+        var orderEntity = repository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("No element with "+id+"ID"));
+        if(orderEntity.getStatus() == OrderStatus.CANCELLED ||
+                orderEntity.getStatus() == OrderStatus.SUCCESSFUL){
+            throw new IllegalStateException("You cannot cancel order with this status");
+        }
+        for (OrderItem item : orderEntity.getItems()){
+            ProductEntity product = productRepository.findById(item.getProductId())
+                    .orElseThrow(() -> new EntityNotFoundException("Product not found"));
+
+            product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
+            productRepository.save(product);
+        }
+
+        orderEntity.setStatus(OrderStatus.valueOf("CANCELLED"));
+        var cancelledOrder = repository.save(orderEntity);
+        return toDomainOrder(cancelledOrder);
     }
 }

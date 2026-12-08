@@ -60,6 +60,15 @@ public class OrderController {
         return ResponseEntity.ok(updatedOrder);
     }
 
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<OrderDto> cancelOrder(
+            @PathVariable("id") Long id
+    ) {
+        log.info("Log called method cancelOrder");
+        OrderDto canceledOrder = orderService.cancelOrder(id);
+        return ResponseEntity.ok(canceledOrder);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<OrderDto> deleteOrder(
             @PathVariable("id") Long id
