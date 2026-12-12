@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk" data-api-base="/user" data-auth-enabled="true">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <meta name="description" content="Створити профіль — TrainToFailure"/>
+    <title>TrainToFailure</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}" href="/css/register.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+          rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+    <button class="mobile-menu" aria-label="Відкрити меню"
+            onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+    </button>
+    <nav class="nav" aria-label="Головна навігація">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/user/register}" href="/user/register" lang="en">English · USD
+                $</a><a th:href="@{/user/register}" href="/user/register" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a></nav>
+    <a class="brand" th:href="@{/}" href="/" aria-label="TrainToFailure"><img th:src="@{/media/logo.png}"
+                                                                              src="/media/logo.png"
+                                                                              alt="TrainToFailure"/></a>
+    <div class="nav header-right"><a class="utility utility-account" th:href="@{/login}" href="/login">Увійти</a></div>
+</header>
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/user/register}" href="/user/register" lang="en">English · USD $</a><a
+                th:href="@{/user/register}" href="/user/register" lang="uk">Українська · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a><a
+        th:href="@{/login}" href="/login">Увійти</a></nav>
+<main class="profile-main" id="top">
+    <div class="profile-intro"><p class="profile-kicker">TrainToFailure · Приєднуйся</p>
+        <h1>Твій старт.</h1>
+        <p>Створи профіль, щоб швидше готуватися до кожного тренування.</p></div>
+    <section class="profile-card" aria-labelledby="register-title">
+        <h2 id="register-title">Створити профіль</h2>
+        <form class="profile-form" data-auth-form data-auth-mode="register" data-auth-endpoint="/user/register">
+            <label for="register-name">Ім’я та прізвище</label>
+            <input id="register-name" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="120"
+                   required/>
+            <label for="register-email">Електронна пошта</label>
+            <input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"
+                   required/>
+            <label for="register-password">Пароль</label>
+            <input id="register-password" name="password" type="password" placeholder="Щонайменше 8 символів"
+                   autocomplete="new-password" minlength="8" required/>
+            <label for="register-confirm">Підтверди пароль</label>
+            <input id="register-confirm" name="confirmPassword" type="password" placeholder="Введи пароль ще раз"
+                   autocomplete="new-password" minlength="8" data-confirm-password required/>
+            <label for="register-address">Адреса доставки</label>
+            <input id="register-address" name="address" type="text" placeholder="Місто, вулиця, будинок"
+                   autocomplete="street-address" minlength="5" maxlength="200" required/>
+            <label class="auth-terms"><input type="checkbox" name="acceptTerms" required/><span>Погоджуюся з Умовами використання та Політикою конфіденційності. <a
+                    th:href="@{/terms}" href="/terms">Умови використання</a> · <a th:href="@{/privacy}" href="/privacy">Політика конфіденційності</a></span></label>
+            <button class="button profile-submit" type="submit">Створити профіль <span aria-hidden="true">→</span>
+            </button>
+            <p class="profile-status" data-auth-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="profile-create"><span>Вже маєш профіль?</span><a th:href="@{/login}" href="/login">Увійти →</a>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="/privacy">Конфіденційність</a><a th:href="@{/terms}" href="/terms">Умови
+            використання</a><a th:href="@{/accessibility}" href="/accessibility">Доступність</a></nav>
+        <span>Україна · UAH ₴</span></div>
+</footer>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+<script th:src="@{/js/register.js}" src="/js/register.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uk" data-api-base="/api" data-auth-enabled="true">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <meta name="description" content="Вхід — TrainToFailure"/>
+    <title>TrainToFailure</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}" href="/css/login.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+          rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+    <button class="mobile-menu" aria-label="Відкрити меню"
+            onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+    </button>
+    <nav class="nav" aria-label="Головна навігація">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/login}" href="/login" lang="en">English · USD $</a><a
+                    th:href="@{/login}" href="/login" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a></nav>
+    <a class="brand" th:href="@{/}" href="/" aria-label="TrainToFailure"><img th:src="@{/media/logo.png}"
+                                                                              src="/media/logo.png"
+                                                                              alt="TrainToFailure"/></a>
+    <div class="nav header-right"><a class="utility utility-account" th:href="@{/login}" href="/login"
+                                     aria-current="page">Увійти</a></div>
+</header>
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/login}" href="/login" lang="en">English · USD $</a><a
+                th:href="@{/login}" href="/login" lang="uk">Українська · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a><a
+        th:href="@{/login}" href="/login">Увійти</a></nav>
+<main class="profile-main" id="top">
+    <div class="profile-intro"><p class="profile-kicker">TrainToFailure · Вхід</p>
+        <h1>Раді бачити.</h1>
+        <p>Твої тренування, твоє спорядження, наступна ціль. Увійди, щоб перейти до профілю.</p></div>
+    <section class="profile-card" aria-labelledby="profile-title">
+        <h2 id="profile-title">Вхід до профілю</h2>
+        <form class="profile-form" data-auth-form data-auth-mode="login" data-auth-endpoint="/user/login">
+            <label for="login-email">Електронна пошта</label>
+            <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"
+                   required/>
+            <label for="login-password">Пароль</label>
+            <input id="login-password" name="password" type="password" placeholder="Введи пароль"
+                   autocomplete="current-password" required/>
+            <button class="button profile-submit" type="submit">Увійти <span aria-hidden="true">→</span></button>
+            <p class="profile-status" data-auth-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="profile-create"><span>Вперше з TrainToFailure?</span><a th:href="@{/user/register}"
+                                                                            href="/user/register">Створити профіль →</a>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="/privacy">Конфіденційність</a><a th:href="@{/terms}" href="/terms">Умови
+            використання</a><a th:href="@{/accessibility}" href="/accessibility">Доступність</a></nav>
+        <span>Україна · UAH ₴</span></div>
+</footer>
+<script th:src="@{/js/auth-client.js}" src="/js/auth-client.js" defer></script>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

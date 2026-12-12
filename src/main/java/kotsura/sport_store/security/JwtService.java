@@ -19,7 +19,7 @@ import java.util.Date;
 public class JwtService {
 
     private static final Logger LOGGER = LogManager.getLogger(JwtService.class);
-    @Value("${JWT_SECRET_KEY}")
+    @Value("${jwt.secret}")
     private String jwtSecret;
 
 

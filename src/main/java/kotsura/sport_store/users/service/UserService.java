@@ -66,7 +66,7 @@ public class UserService {
                 user.getName(),
                 user.getSurname(),
                 user.getEmail(),
-                user.getPassword(),
+                null,
                 user.getAdress()
         );
     }

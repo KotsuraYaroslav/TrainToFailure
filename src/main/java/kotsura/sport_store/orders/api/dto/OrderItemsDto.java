@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 public record OrderItemsDto(
         Long productId,
         int quantity,
-        BigDecimal price
+        BigDecimal price,
+        String productName,
+        String imageUrl
 ) {
 }
