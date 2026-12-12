@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#ffffff"/>
+    <meta name="description" content=" TrainToFailure"/>
+    <title>TrainToFailure</title>
+    <link rel="stylesheet" th:href="@{/css/privacy.css}" href="/css/privacy.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+          rel="stylesheet"/>
+</head>
+<body>
+<header class="header">
+    <button class="mobile-menu" aria-label="Open menu"
+            onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+    </button>
+    <nav class="nav" aria-label="Main navigation">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/privacy}" href="privacy.html" lang="en">English · USD $</a><a
+                    th:href="@{/privacy}" href="privacy.html" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="index.html#story">Про
+        нас</a></nav>
+    <a class="brand" th:href="@{/}" href="index.html#top" aria-label="TrainToFailure home"><img
+            th:src="@{/media/logo.png}" src="media/logo.png" alt="TrainToFailure"/></a>
+    <div class="nav header-right"><a class="icon-link" th:href="@{/catalog}" href="catalog.html"
+                                     aria-label="Shop"><span>Магазин →</span></a></div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/privacy}" href="privacy.html" lang="en">English · USD $</a><a
+                th:href="@{/privacy}" href="privacy.html" lang="uk">Українська · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="index.html#story">Про
+    нас</a><a th:href="@{/login}" href="account.html">Профіль</a></nav>
+<main class="policy-main" id="top">
+    <p class="policy-kicker">TrainToFailure · Інформація</p>
+    <h1>Політика конфіденційності</h1>
+    <p class="policy-updated">Оновлено: 10 грудня 2026</p>
+    <div class="policy-note">Чернетка для запуску: перед публікацією як остаточної політики звірте цю сторінку з
+        фактичними практиками магазину, його постачальниками послуг і застосовним законодавством.
+    </div>
+    <div class="policy-layout">
+        <article class="policy-content"><p>Як цей магазин працює з інформацією. Перегляньте сторінки з інформацією про
+            магазин.</p>
+            <section id="section-1"><h2>Інформація, яку ви надаєте</h2>
+                <p>Коли ви звертаєтеся до нас або оформлюєте замовлення, ви можете надати ім’я, контактні дані, адресу
+                    доставки та інформацію про замовлення. Ми маємо запитувати лише дані, необхідні для відповідної
+                    послуги.</p></section>
+            <section id="section-2"><h2>Використання інформації</h2>
+                <p>Інформація може використовуватися для відповіді на звернення, обробки замовлень і доставки, підтримки
+                    клієнтів та виконання вимог законодавства. Маркетингові повідомлення надсилаються лише у випадках,
+                    дозволених законом; від них можна відмовитися.</p></section>
+            <section id="section-3"><h2>Платежі та постачальники послуг</h2>
+                <p>Платежі, доставка, хостинг, аналітика та електронна пошта можуть оброблятися сторонніми
+                    постачальниками. Їхні ролі, передані дані та строки зберігання залежать від сервісів, налаштованих
+                    для робочої версії магазину.</p></section>
+            <section id="section-4"><h2>Файли cookie та технічні дані</h2>
+                <p>Робоча версія магазину може використовувати необхідні файли cookie та збирати технічні дані, як-от
+                    інформацію про пристрій чи браузер. Використання необов’язкової аналітики або рекламних інструментів
+                    потрібно описати й налаштувати відповідно до вимог законодавства.</p></section>
+            <section id="section-5"><h2>Ваші права та вибір</h2>
+                <p>Залежно від вашого місця проживання ви можете мати право на доступ до персональних даних, їх
+                    виправлення, видалення або обмеження використання. Щоб подати запит, напишіть нам. Перед відповіддю
+                    ми можемо попросити підтвердити особу.</p></section>
+            <section id="section-6"><h2>Зберігання та захист</h2>
+                <p>Інформацію слід зберігати лише стільки, скільки потрібно для зазначених цілей або вимагає закон, і
+                    захищати належними заходами. Жоден спосіб передавання чи зберігання даних онлайн не може гарантувати
+                    абсолютну безпеку.</p></section>
+            <section id="section-7"><h2>Зв’язок та оновлення</h2>
+                <p>З питань конфіденційності пишіть на hello@traintofailure.com. Про суттєві зміни ми повідомимо на цій
+                    сторінці та оновимо дату перегляду.</p></section>
+        </article>
+        <aside class="policy-aside"><p>Інформація</p><a th:href="@{/}" href="index.html">Головна</a><a
+                th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/privacy}" href="privacy.html"
+                                                                        aria-current="page">Конфіденційність</a><a
+                th:href="@{/terms}" href="terms.html">Умови використання</a><a th:href="@{/accessibility}"
+                                                                               href="accessibility.html">Доступність</a>
+        </aside>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="privacy.html">Конфіденційність</a><a th:href="@{/terms}" href="terms.html">Умови
+            використання</a><a th:href="@{/accessibility}" href="accessibility.html">Доступність</a></nav>
+        <span>Україна · UAH ₴</span></div>
+</footer>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

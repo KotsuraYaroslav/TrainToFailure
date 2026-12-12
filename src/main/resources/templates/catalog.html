@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>TrainToFailure</title>
+    <style>[hidden]{display:none!important}</style>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}" href="/css/catalog.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+            rel="stylesheet"/>
+    <script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</head>
+
+<body>
+<div class="announcement" id="announcement">Безкоштовна доставка від 3 000 ₴ <span
+        aria-hidden="true">&nbsp;·&nbsp;</span> <a href="#products">Усі товари</a>
+    <button class="announce-close"
+            aria-label="Закрити повідомлення" onclick="document.getElementById('announcement').remove()">×
+    </button>
+</div>
+<header class="header">
+    <button class="mobile-menu" aria-label="Відкрити меню"
+            onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+    </button>
+    <nav class="nav" aria-label="Головна навігація">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/catalog}" href="/catalog" lang="en">English · USD $</a><a th:href="@{/catalog}"
+                                                                                                                 href="/catalog" lang="uk">Українська
+                · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a></nav>
+    <a class="brand" th:href="@{/}" href="/" aria-label="TrainToFailure — головна"><img th:src="@{/media/logo.png}"
+                                                                                        src="/media/logo.png"
+                                                                                        alt="TrainToFailure"/></a>
+    <div class="nav header-right">
+        <label class="search" aria-label="Пошук товарів">
+            <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+            <input type="search" placeholder="Пошук спорядження"/></label>
+        <a class="utility utility-account" th:href="@{/login}" href="/login">Профіль</a>
+        <a class="icon-link" th:href="@{/cart}" href="/cart" aria-label="Кошик">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 8h14l1 13H4L5 8Z"/>
+                <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+            </svg>
+            <span class="cart-count">0</span></a>
+    </div>
+</header>
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/catalog}" href="/catalog" lang="en">English · USD $</a><a th:href="@{/catalog}" href="/catalog"
+                                                                                                             lang="uk">Українська · UAH
+            ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a><a
+        th:href="@{/login}" href="/login">Профіль</a>
+</nav>
+<section class="category-carousel" aria-label="Карусель категорій товарів">
+    <div class="category-carousel-viewport" data-category-viewport>
+        <div class="category-carousel-track">
+            <a class="category-slide" href="#products" data-jump-category="training"><img th:src="@{/media/double.png}" src="/media/double.png"
+                                                                                          alt="Спортсмени у тренувальному одязі"/>
+                <div class="category-slide-copy">
+                    <h2>Одяг для тренувань</h2>
+                    <p>Для кожного заняття — від першого повторення до останнього.</p><b>Переглянути категорію&nbsp;
+                    →</b>
+                </div>
+            </a>
+            <a class="category-slide" href="#products" data-jump-category="fight"><img th:src="@{/media/martial_art.jpg}" src="/media/martial_art.jpg"
+                                                                                       alt="Спортсмени з єдиноборств"/>
+                <div class="category-slide-copy">
+                    <h2>Бойове екіпірування</h2>
+                    <p>Виходь на арену в екіпіруванні, готовому до бою.</p><b>Переглянути категорію&nbsp; →</b>
+                </div>
+            </a>
+            <a class="category-slide" href="#products" data-jump-category="footwear"><img th:src="@{/media/sport-shoes.jpg}" src="/media/sport-shoes.jpg"
+                                                                                          alt="Взуття для тренувань"/>
+                <div class="category-slide-copy">
+                    <h2>Взуття</h2>
+                    <p>Впевнена опора для кожного кроку вперед.</p><b>Переглянути категорію&nbsp; →</b>
+                </div>
+            </a>
+            <a class="category-slide" href="#products" data-jump-category="fuel"><img th:src="@{/media/protein.jpg}" src="/media/protein.jpg"
+                                                                                      alt="Спортивне харчування та відновлення"/>
+                <div class="category-slide-copy">
+                    <h2>Харчування й відновлення</h2>
+                    <p>Відновлюйся, щоб повертатися сильнішим.</p><b>Переглянути категорію&nbsp; →</b>
+                </div>
+            </a>
+        </div>
+        <div class="category-carousel-progress" aria-hidden="true"><span data-category-progress></span></div>
+    </div>
+</section>
+<main class="catalog-main" id="top">
+    <nav class="breadcrumbs" aria-label="Навігаційний шлях"><a th:href="@{/}" href="/">Головна</a><span
+            aria-hidden="true">/</span><span>Усі товари</span></nav>
+    <div class="catalog-heading">
+        <h1>Усе спорядження</h1>
+        <p>Знайди спорядження, яке допоможе рухатися вперед: одяг для тренувань, екіпірування для єдиноборств, взуття та
+            спортивне харчування.</p>
+    </div>
+    <section aria-label="Каталог товарів" id="products">
+        <div class="catalog-controls">
+            <!-- "Усе" is static; the other chips are built from the categories found in the database -->
+            <div class="category-filters" role="group" aria-label="Фільтр за категорією" data-category-filters>
+                <button class="filter-chip" type="button" data-category-filter="all" aria-pressed="true">Усе</button>
+            </div>
+            <div class="catalog-tools"><input class="catalog-search" type="search" placeholder="Пошук товарів"
+                                              aria-label="Пошук товарів" data-catalog-search/><label
+                    class="visually-hidden"
+                    for="catalog-sort">Сортування товарів</label><select class="catalog-sort" id="catalog-sort"
+                                                                         data-catalog-sort>
+                <option value="featured">Рекомендовані</option>
+                <option value="price-asc">Ціна: від нижчої до вищої</option>
+                <option value="price-desc">Ціна: від вищої до нижчої</option>
+                <option value="name-asc">Назва: А–Я</option>
+            </select></div>
+        </div>
+        <p class="catalog-result-count" data-result-count data-label="Товарів: {count}" aria-live="polite">Завантаження товарів…</p>
+        <!-- product cards are rendered here by /js/catalog.js -->
+        <div class="catalog-grid" data-catalog-grid></div>
+        <p class="catalog-empty" data-empty-state hidden>За вашим запитом товарів не знайдено. Змініть пошуковий запит або
+            категорію.</p>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-intro"><a th:href="@{/}" href="/" class="footer-brand"><img th:src="@{/media/logo.png}" src="/media/logo.png"
+                                                                                       alt="TrainToFailure"/></a>
+            <p>Для тих, хто виходить на тренування. Спорядження для кожного твого кроку.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Магазин</h3><a th:href="@{/catalog}" href="/catalog">Усе спорядження</a><a th:href="@{/catalog}" href="/catalog">Екіпірування для
+            єдиноборств</a><a th:href="@{/catalog}" href="/catalog">Взуття</a><a th:href="@{/catalog}" href="/catalog">Харчування й відновлення</a>
+        </div>
+        <div class="footer-col">
+            <h3>Допомога</h3><a href="#help">Доставка й повернення</a><a href="#help">Таблиця розмірів</a><a
+                href="#help">Поширені запитання</a><a href="#help">Зв’язатися з нами</a>
+        </div>
+        <div class="footer-col">
+            <h3>Стеж за нами</h3><a href="#instagram">Instagram ↗</a><a href="#tiktok">TikTok ↗</a><a
+                href="#youtube">YouTube ↗</a>
+        </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="/privacy">Конфіденційність</a><a th:href="@{/terms}" href="/terms">Умови використання</a><a
+                th:href="@{/accessibility}" href="/accessibility">Доступність</a></nav>
+        <span>Україна · UAH ₴</span>
+    </div>
+</footer>
+<script th:src="@{/js/catalog.js}" src="/js/catalog.js" defer></script>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

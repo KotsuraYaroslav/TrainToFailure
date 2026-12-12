@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>TrainToFailure</title>
+    <link rel="stylesheet" th:href="@{/css/accessibility.css}" href="/css/accessibility.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+            rel="stylesheet"/>
+</head>
+
+<body>
+<header class="header">
+    <nav class="nav" aria-label="Main navigation">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/accessibility}" href="accessibility.html" lang="en">English · USD
+                $</a><a
+                    th:href="@{/accessibility}" href="accessibility.html" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="index.html#story">Про
+        нас</a>
+    </nav>
+    <a class="brand" th:href="@{/#top}" href="index.html#top" aria-label="TrainToFailure home"><img
+            th:src="@{/media/logo.png}" src="media/logo.png"
+            alt="TrainToFailure"/></a>
+    <div class="nav header-right"><a class="icon-link" th:href="@{/catalog}" href="catalog.html"
+                                     aria-label="Shop"><span>Магазин
+          →</span></a></div>
+</header>
+<nav class="mobile-nav" aria-label="Mobile navigation">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/accessibility}" href="accessibility.html" lang="en">English · USD
+            $</a><a
+                th:href="@{/accessibility}" href="accessibility.html" lang="uk">Українська · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="index.html#story">Про
+    нас</a><a
+        th:href="@{/account}" href="account.html">Профіль</a>
+</nav>
+<main class="policy-main" id="top">
+    <p class="policy-kicker">TrainToFailure · Інформація</p>
+    <h1>Доступність</h1>
+    <p class="policy-updated">Оновлено: 10 грудня 2026</p>
+    <div class="policy-note">Чернетка для запуску: перед публікацією як остаточної політики звірте цю сторінку з
+        фактичними практиками магазину, його постачальниками послуг і застосовним законодавством.
+    </div>
+    <div class="policy-layout">
+        <article class="policy-content">
+            <p>Тренування мають бути доступні кожному. Перегляньте сторінки з інформацією про магазин.</p>
+            <section id="section-1">
+                <h2>Наше прагнення</h2>
+                <p>TrainToFailure прагне зробити сайт зручним для якомога більшої кількості людей, зокрема тих, хто
+                    користується допоміжними технологіями. Ми беремо за орієнтир рекомендації W3C Web Content
+                    Accessibility
+                    Guidelines (WCAG) 2.2 рівня AA; ця заява не є підтвердженням відповідності стандарту.</p>
+            </section>
+            <section id="section-2">
+                <h2>Постійні покращення</h2>
+                <p>Ми враховуємо читабельність і контраст, керування клавіатурою, помітні стани фокуса, зрозумілі
+                    заголовки,
+                    текстові описи зображень і адаптивність для різних розмірів екрана. Деякий вміст або сторонні
+                    функції можуть
+                    поки працювати не однаково добре для всіх.</p>
+            </section>
+            <section id="section-3">
+                <h2>Повідомте про перешкоду</h2>
+                <p>Якщо вам складно скористатися будь-якою частиною сайту, напишіть на hello@traintofailure.com. Додайте
+                    адресу сторінки й опис проблеми та повідомте, якщо вам потрібен формат відповіді. Ми докладемо
+                    зусиль, щоб
+                    відповісти й надати потрібну інформацію у доступний спосіб.</p>
+            </section>
+            <section id="section-4">
+                <h2>Перегляд заяви</h2>
+                <p>Ми переглядаємо доступність під час оновлення сайту та змінюємо цю сторінку, коли змінюються наш
+                    підхід або
+                    контактні дані.</p>
+            </section>
+        </article>
+        <aside class="policy-aside">
+            <p>Інформація</p><a th:href="@{/}" href="index.html">Головна</a><a th:href="@{/catalog}"
+                                                                               href="catalog.html">Магазин</a><a
+                th:href="@{/privacy}" href="privacy.html">Конфіденційність</a><a th:href="@{/terms}" href="terms.html">Умови
+            використання</a><a
+                th:href="@{/accessibility}" href="accessibility.html" aria-current="page">Доступність</a>
+        </aside>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="privacy.html">Конфіденційність</a><a th:href="@{/terms}" href="terms.html">Умови
+            використання</a><a
+                th:href="@{/accessibility}" href="accessibility.html">Доступність</a></nav>
+        <span>Україна · UAH ₴</span>
+    </div>
+</footer>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

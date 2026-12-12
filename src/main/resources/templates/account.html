@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>TrainToFailure</title>
+    <style>[hidden] {
+        display: none !important
+    }</style>
+    <link rel="stylesheet" th:href="@{/css/account.css}" href="/css/account.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+            rel="stylesheet"/>
+</head>
+
+<body>
+<header class="header">
+    <nav class="nav" aria-label="Головна навігація">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/account}" href="/account" lang="en">English · USD $</a><a
+                    th:href="@{/account}"
+                    href="/account" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a>
+    </nav>
+    <a class="brand" th:href="@{/}" href="/" aria-label="TrainToFailure"><img th:src="@{/media/logo.png}"
+                                                                              src="/media/logo.png"
+                                                                              alt="TrainToFailure"/></a>
+    <div class="nav header-right"><a class="utility utility-account" th:href="@{/account}" href="/account"
+                                     aria-current="page">Профіль</a></div>
+</header>
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/account}" href="/account" lang="en">English · USD $</a><a
+                th:href="@{/account}"
+                href="/account" lang="uk">Українська · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a><a th:href="@{/#story}" href="/#story">Про нас</a><a
+        th:href="@{/account}" href="/account">Профіль</a>
+</nav>
+<main class="account-main" id="top">
+    <div class="account-heading">
+        <div>
+            <h1 id="account-greeting">Привіт.</h1>
+        </div>
+        <a class="button account-shop" th:href="@{/catalog}" href="/catalog">До каталогу <span
+                aria-hidden="true">→</span></a>
+    </div>
+    <p class="account-demo" id="account-error" role="alert" hidden></p>
+    <div class="account-grid">
+        <section class="account-panel account-details" aria-labelledby="account-overview">
+            <div class="account-panel-heading">
+                <h2 id="account-overview">Дані профілю</h2><span class="account-member" id="account-member"
+                                                                 hidden></span>
+            </div>
+            <div class="account-identity">
+                <div class="account-avatar" id="account-avatar" aria-hidden="true">–</div>
+                <div>
+                    <h3 id="account-name">Завантаження…</h3>
+                    <p id="account-email"></p>
+                </div>
+            </div>
+            <div class="account-address" id="account-address-block" hidden>
+                <h3>Адреса доставки</h3>
+                <p id="account-address"></p>
+            </div>
+        </section>
+        <section class="account-panel account-orders" aria-labelledby="account-orders-title">
+            <div class="account-panel-heading">
+                <div>
+                    <h2 id="account-orders-title">Останні замовлення</h2>
+                    <p>Твоє спорядження для наступного тренування.</p>
+                </div>
+                <a th:href="@{/catalog}" href="/catalog">До каталогу →</a>
+            </div>
+            <div id="account-orders" aria-live="polite">
+                <p id="account-orders-empty" hidden>Замовлень поки немає. Обери спорядження в каталозі.</p>
+            </div>
+        </section>
+    </div>
+    <div class="account-signout"><a id="account-logout" th:href="@{/login}" href="/login">Вийти →</a></div>
+</main>
+<footer class="footer">
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="/privacy">Конфіденційність</a><a th:href="@{/terms}" href="/terms">Умови
+            використання</a><a
+                th:href="@{/accessibility}" href="/accessibility">Доступність</a></nav>
+        <span>Україна · UAH ₴</span>
+    </div>
+</footer>
+<script th:src="@{/js/account.js}" src="/js/account.js" defer></script>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

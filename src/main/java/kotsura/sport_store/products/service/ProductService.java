@@ -1,10 +1,6 @@
 package kotsura.sport_store.products.service;
 
 import jakarta.persistence.EntityNotFoundException;
-import kotsura.sport_store.orders.api.dto.OrderDto;
-import kotsura.sport_store.orders.api.dto.OrderItemsDto;
-import kotsura.sport_store.orders.model.OrderEntity;
-import kotsura.sport_store.orders.model.OrderItem;
 import kotsura.sport_store.products.api.dto.CategoryDto;
 import kotsura.sport_store.products.api.dto.ProductDto;
 import kotsura.sport_store.products.model.ProductEntity;

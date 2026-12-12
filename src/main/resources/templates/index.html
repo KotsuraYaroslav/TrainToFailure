@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Створено для роботи</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}" href="/css/index.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap"
+          rel="stylesheet"/>
+
+</head>
+<body>
+<div class="announcement" id="announcement">Безкоштовна доставка від 3 000 ₴ <span
+        aria-hidden="true">&nbsp;·&nbsp;</span> <a th:href="@{/catalog}" href="catalog.html">Дивитися новинки</a>
+    <button class="announce-close" aria-label="Закрити повідомлення"
+            onclick="document.getElementById('announcement').remove()">×
+    </button>
+</div>
+<header class="header">
+    <button class="mobile-menu" aria-label="Відкрити меню"
+            onclick="document.querySelector('.mobile-nav').classList.toggle('open')">
+        <svg viewBox="0 0 24 24" stroke-width="1.5">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+    </button>
+    <nav class="nav" aria-label="Головна навігація">
+        <details class="locale-switch">
+            <summary>UA / UAH</summary>
+            <div class="locale-options"><a th:href="@{/}" href="index.html" lang="en">English · USD $</a><a
+                    th:href="@{/}" href="index.html" lang="uk">Українська · UAH ₴</a></div>
+        </details>
+        <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="#story">Про нас</a></nav>
+    <a class="brand" th:href="@{/#top}" href="#top" aria-label="TrainToFailure — головна"><img
+            th:src="@{/media/logo.png}" src="media/logo.png" alt="TrainToFailure"/></a>
+    <div class="nav header-right">
+        <label class="search" aria-label="Пошук товарів">
+            <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+            <input type="search" placeholder="Пошук спорядження"/></label>
+        <a class="utility utility-account" th:href="@{/login}" href="account.html">Профіль</a>
+        <a class="icon-link" th:href="@{/cart}" href="#cart" aria-label="Кошик">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 8h14l1 13H4L5 8Z"/>
+                <path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+            </svg>
+            <span class="cart-count">0</span></a>
+    </div>
+</header>
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+    <details class="locale-switch">
+        <summary>UA / UAH</summary>
+        <div class="locale-options"><a th:href="@{/}" href="index.html" lang="en">English · USD $</a><a th:href="@{/}"
+                                                                                                        href="index.html"
+                                                                                                        lang="uk">Українська
+            · UAH ₴</a></div>
+    </details>
+    <a th:href="@{/catalog}" href="catalog.html">Магазин</a><a th:href="@{/#story}" href="#story">Про нас</a><a
+        th:href="@{/login}" href="account.html">Профіль</a></nav>
+<main id="top">
+    <section class="hero" aria-label="Колекція спортивного одягу TrainToFailure">
+        <img th:src="@{/media/hero4.jpg}" src="media/hero4.jpg" alt="Гантелі в тренувальному залі"/>
+        <div class="hero-content"><p class="eyebrow">Створено для роботи</p>
+            <h1>Заслужи<br/>кожне повторення.</h1>
+            <p class="hero-copy">Спорядження для днів, коли ти виходиш на тренування, долаєш кожне повторення й рухаєшся
+                далі.</p>
+            <div class="actions"><a class="button button-light" th:href="@{/catalog}" href="catalog.html">До
+                колекції</a><a class="text-link" th:href="@{/#story}" href="#story">Наш принцип <span>→</span></a></div>
+        </div>
+    </section>
+    <section class="section trending-section" id="shop">
+        <div class="section-heading">
+            <div><h2>Популярні товари</h2></div>
+            <a class="arrow-link" th:href="@{/catalog}" href="catalog.html">Усі товари <span>→</span></a></div>
+        <div class="trending-grid">
+            <article class="trending-card">
+                <div class="trending-image"><a th:href="@{/catalog}" href="catalog.html"
+                                               aria-label="Переглянути боксерські рукавички Everlast"><img
+                        th:src="@{/media/everlast_boxing_gloves.png}" src="media/everlast_boxing_gloves.png"
+                        alt="Чорні боксерські рукавички Everlast"/></a>
+                    <button class="favorite" aria-label="Додати рукавички Everlast в обране">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="trending-info"><p class="trending-color">Колір: <span>Чорний</span></p>
+                    <div class="swatches"><i class="swatch selected" style="background:#171717"></i></div>
+                    <h3>Боксерські рукавички Everlast Pro Style</h3><span
+                            class="badge trending-badge">Хіт продажу</span>
+                    <p class="trending-price">2 499 ₴</p></div>
+            </article>
+            <article class="trending-card">
+                <div class="trending-image"><a th:href="@{/catalog}" href="catalog.html"
+                                               aria-label="Переглянути рюкзак Under Armour Hustle"><img
+                        th:src="@{/media/bag_under_armour.png}" src="media/bag_under_armour.png"
+                        alt="Тренувальний рюкзак Under Armour"/></a>
+                    <button class="favorite" aria-label="Додати рюкзак Under Armour в обране">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="trending-info"><p class="trending-color">Колір: <span>Чорний</span></p>
+                    <div class="swatches"><i class="swatch selected" style="background:#171717"></i></div>
+                    <h3>Рюкзак Under Armour Hustle</h3><span class="badge trending-badge">Новинка</span>
+                    <p class="trending-price">2 799 ₴</p></div>
+            </article>
+            <article class="trending-card">
+                <div class="trending-image"><a th:href="@{/catalog}" href="catalog.html"
+                                               aria-label="Переглянути шейкер BlenderBottle ProSeries"><img
+                        th:src="@{/media/shaker.png}" src="media/shaker.png"
+                        alt="Чорний шейкер BlenderBottle з кулькою для змішування"/></a>
+                    <button class="favorite" aria-label="Додати шейкер BlenderBottle в обране">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="trending-info"><p class="trending-color">Колір: <span>Чорний</span></p>
+                    <div class="swatches"><i class="swatch selected" style="background:#171717"></i></div>
+                    <h3>Шейкер BlenderBottle ProSeries</h3><span class="badge trending-badge">Для тренувань</span>
+                    <p class="trending-price">899 ₴</p></div>
+            </article>
+            <article class="trending-card">
+                <div class="trending-image"><a th:href="@{/catalog}" href="catalog.html"
+                                               aria-label="Переглянути протеїн Optimum Nutrition Gold Standard"><img
+                        th:src="@{/media/protein_whey.png}" src="media/protein_whey.png"
+                        alt="Сироватковий протеїн Optimum Nutrition Gold Standard"/></a>
+                    <button class="favorite" aria-label="Додати протеїн Optimum Nutrition в обране">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="trending-info"><p class="trending-color">Колір: <span>Чорний</span></p>
+                    <div class="swatches"><i class="swatch selected" style="background:#171717"></i></div>
+                    <h3>Протеїн Optimum Nutrition Gold Standard</h3><span
+                            class="badge trending-badge">Хіт продажу</span>
+                    <p class="trending-price">2 999 ₴</p></div>
+            </article>
+        </div>
+    </section>
+    <section class="campaign-banner" id="new-arrivals" aria-label="Колекція спортивного одягу TrainToFailure">
+        <img th:src="@{/media/double.png}" src="media/double.png" alt="Двоє спортсменів у функціональному одязі"/>
+        <div class="campaign-content"><p class="eyebrow">Нова колекція</p>
+            <h2>Створено<br/>для руху.</h2>
+            <p>Підготуйся до нових викликів. Знайди спорядження для щоденних тренувань.</p><a
+                    class="button button-light" th:href="@{/catalog}" href="catalog.html">Переглянути колекцію</a></div>
+    </section>
+    <section class="feature" id="story">
+        <div class="feature-image"><img th:src="@{/media/mm2.jpg}" src="media/mm2.jpg"
+                                        alt="Спортсмени долають складне тренування"/></div>
+        <div class="feature-copy"><p class="eyebrow">Більше, ніж тренування</p>
+            <h2>Невдача —<br/>це досвід.</h2>
+            <p>Ми створюємо спорядження для шляху, а не лише для п’єдесталу. Перевірене на тренуваннях і готове до
+                нового дня.</p><a th:href="@{/catalog}" href="catalog.html" class="button">Про TrainToFailure</a></div>
+    </section>
+    <section class="promise" aria-label="Переваги покупок">
+        <div class="promise-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/>
+                <circle cx="7.5" cy="19" r="1.5"/>
+                <circle cx="18" cy="19" r="1.5"/>
+            </svg>
+            <div><strong>Безкоштовна доставка від 3 000 ₴</strong><span>Для кожного замовлення.</span></div>
+        </div>
+        <div class="promise-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.7"/>
+                <path d="M20 3v5h-5"/>
+            </svg>
+            <div><strong>Повернення протягом 30 днів</strong><span>Не підійшло? Легко поверни товар.</span></div>
+        </div>
+        <div class="promise-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div><strong>Готове до нових тренувань</strong><span>Якісне спорядження з гарантією.</span></div>
+        </div>
+    </section>
+    <section class="newsletter">
+        <div><h2>Будь у русі.</h2>
+            <p>Новинки, поради для тренувань і знижка 10% на перше замовлення.</p></div>
+        <form class="newsletter-form"
+              onsubmit="event.preventDefault(); this.querySelector('button').textContent='Ви у списку'; this.querySelector('input').value='';">
+            <input type="email" required placeholder="Ваша електронна пошта" aria-label="Ваша електронна пошта"/>
+            <button type="submit">Підписатися&nbsp; →</button>
+        </form>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-intro"><a th:href="@{/#top}" href="#top" class="footer-brand"><img
+                th:src="@{/media/logo.png}" src="media/logo.png" alt="TrainToFailure"/></a>
+            <p>Для тих, хто приходить і працює. Спортивне спорядження для кожного твого кроку.</p></div>
+        <div class="footer-col"><h3>Магазин</h3><a th:href="@{/catalog}" href="catalog.html">Одяг для тренувань</a><a
+                th:href="@{/catalog}" href="catalog.html">Екіпірування для єдиноборств</a><a th:href="@{/catalog}"
+                                                                                             href="catalog.html">Взуття</a><a
+                th:href="@{/catalog}" href="catalog.html">Харчування та відновлення</a></div>
+        <div class="footer-col"><h3>Допомога</h3><a href="#help">Доставка й повернення</a><a href="#help">Таблиця
+            розмірів</a><a href="#help">Поширені запитання</a><a href="#help">Зв’язатися з нами</a></div>
+        <div class="footer-col"><h3>Стеж за нами</h3><a href="#instagram">Instagram ↗</a><a href="#tiktok">TikTok
+            ↗</a><a href="#youtube">YouTube ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 TrainToFailure. Усі права захищено.</span>
+        <nav><a th:href="@{/privacy}" href="privacy.html">Конфіденційність</a><a th:href="@{/terms}" href="terms.html">Умови
+            використання</a><a th:href="@{/accessibility}" href="accessibility.html">Доступність</a></nav>
+        <span>Україна · UAH ₴</span></div>
+</footer>
+<script th:src="@{/js/site-auth.js}" src="/js/site-auth.js"></script>
+</body>
+</html>

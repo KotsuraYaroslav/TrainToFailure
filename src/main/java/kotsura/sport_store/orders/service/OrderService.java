@@ -1,5 +1,6 @@
 package kotsura.sport_store.orders.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -89,13 +90,27 @@ public class OrderService {
         repository.deleteById(id);
     }
     // Перекладывает из БД формата в DTO формат для фронта
-    public OrderDto toDomainOrder(OrderEntity order){
-        List<OrderItemsDto> itemsDto = order.getItems().stream()
-                .map(item -> new OrderItemsDto(
-                        item.getProductId(),
-                        item.getQuantity(),
-                        item.getPrice()
-                ))
+    public OrderDto toDomainOrder(OrderEntity order) {
+        List<OrderItemsDto> itemsDto = order.getItems() == null
+                ? List.of()
+                : order.getItems().stream()
+                .map(item -> {
+                    Long productId = item.getProductId();
+                    ProductEntity product = productId == null
+                            ? null
+                            : productRepository.findById(productId).orElse(null);
+
+                    String productName = product != null ? product.getName() : "";
+                    String imageUrl = product != null ? product.getImage() : "";
+
+                    return new OrderItemsDto(
+                            productId,
+                            item.getQuantity(),
+                            item.getPrice(),
+                            productName,
+                            imageUrl
+                    );
+                })
                 .toList();
 
         return new OrderDto(
@@ -110,18 +125,18 @@ public class OrderService {
     }
 
     // Перекладывает из DTO формата в Entity формат
-    private List<OrderItem> toOrderItem(OrderDto orderDto){
-        List<OrderItem> orderItems = orderDto.items().stream()
-                .map(dto -> new OrderItem(
-                        null,
-                        dto.productId(),
-                        dto.quantity(),
-                        dto.price()
-                ))
-                .toList();
-        return orderItems;
-    }
+    private List<OrderItem> toOrderItem(OrderDto orderDto) {
+        if (orderDto.items() == null) {
+            return List.of();
+        }
+        return orderDto.items().stream().map(dto -> {
+            ProductEntity product = productRepository.findById(dto.productId()).orElseThrow(() -> new EntityNotFoundException("Product not found: " + dto.productId()));
 
+            BigDecimal dbPrice = product.getPrice();
+            return new OrderItem(null, dto.productId(), dto.quantity(), dbPrice);
+        })
+                .toList();
+    }
     @Transactional
     public OrderDto cancelOrder(Long id) {
         var orderEntity = repository.findById(id)
