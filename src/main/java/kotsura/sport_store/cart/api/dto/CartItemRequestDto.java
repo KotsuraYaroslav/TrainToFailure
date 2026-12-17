@@ -1,7 +1,10 @@
 package kotsura.sport_store.cart.api.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
 public record CartItemRequestDto(
-        Long productId,
-        int quantity
+        @NotNull Long productId,
+        @Min(0) int quantity
 ) {
 }

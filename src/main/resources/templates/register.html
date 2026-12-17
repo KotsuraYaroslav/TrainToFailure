@@ -47,9 +47,10 @@
     <section class="profile-card" aria-labelledby="register-title">
         <h2 id="register-title">Створити профіль</h2>
         <form class="profile-form" data-auth-form data-auth-mode="register" data-auth-endpoint="/user/register">
-            <label for="register-name">Ім’я та прізвище</label>
-            <input id="register-name" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="120"
-                   required/>
+            <label for="register-name">Ім’я</label>
+            <input id="register-name" name="name" type="text" autocomplete="given-name" minlength="2" maxlength="60" required />
+            <label for="register-surname">Прізвище</label>
+            <input id="register-surname" name="surname" type="text" autocomplete="family-name" minlength="2" maxlength="60" required />
             <label for="register-email">Електронна пошта</label>
             <input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"
                    required/>

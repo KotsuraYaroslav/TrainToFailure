@@ -39,3 +39,23 @@ function removeFromCartCookie(productId) {
 function clearCartCookie() {
     document.cookie = `${CART_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
 }
+
+function setCartItemQuantity(productId, quantity) {
+    const id = Number(productId);
+    const qty = Number(quantity);
+    if (!id) return getCartCookie();
+    if (qty <= 0) return removeFromCartCookie(id);
+
+    const updated = getCartCookie().map((item) =>
+        Number(item.productId) === id ? { ...item, quantity: qty } : item
+    );
+    setCartCookie(updated);
+    return updated;
+}
+
+function updateCartBadge() {
+    const total = getCartCookie().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+    document.querySelectorAll('.cart-count, [data-cart-count]').forEach((el) => {
+        el.textContent = String(total);
+    });
+}

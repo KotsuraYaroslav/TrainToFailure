@@ -1,10 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Кошик — TrainToFailure</title>
+  <link rel="stylesheet" th:href="@{/css/catalog.css}" href="/css/catalog.css" />
+  <link rel="stylesheet" th:href="@{/css/cart.css}" href="/css/cart.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-$END$
+<div class="announcement" id="announcement">
+  Безкоштовна доставка від 3 000 ₴
+  <span aria-hidden="true">&nbsp;·&nbsp;</span>
+  <a th:href="@{/catalog}" href="/catalog">Продовжити покупки</a>
+  <button class="announce-close" aria-label="Закрити повідомлення" onclick="document.getElementById('announcement').remove()">×</button>
+</div>
+
+<header class="header">
+  <nav class="nav" aria-label="Головна навігація">
+    <details class="locale-switch">
+      <summary>UA / UAH</summary>
+      <div class="locale-options">
+        <a th:href="@{/catalog}" href="/catalog" lang="en">English · USD $</a>
+        <a th:href="@{/catalog}" href="/catalog" lang="uk">Українська · UAH ₴</a>
+      </div>
+    </details>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a>
+    <a th:href="@{/#story}" href="/#story">Про нас</a>
+  </nav>
+  <a class="brand" th:href="@{/#top}" href="/#top" aria-label="TrainToFailure — головна">
+    <img th:src="@{/media/logo.png}" src="/media/logo.png" alt="TrainToFailure" />
+  </a>
+  <div class="nav header-right">
+    <a class="utility utility-account" th:href="@{/account}" href="/account">Профіль</a>
+    <a class="icon-link" th:href="@{/cart}" href="/cart" aria-label="Кошик">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+  <a th:href="@{/catalog}" href="/catalog">Магазин</a>
+  <a th:href="@{/#story}" href="/#story">Про нас</a>
+  <a th:href="@{/account}" href="/account">Профіль</a>
+</nav>
+
+<main class="cart-main">
+  <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+    <a th:href="@{/}" href="/">Головна</a>
+    <span aria-hidden="true">/</span>
+    <a th:href="@{/catalog}" href="/catalog">Магазин</a>
+    <span aria-hidden="true">/</span>
+    <span>Кошик</span>
+  </nav>
+
+  <header class="cart-heading">
+    <p class="cart-eyebrow">Твій вибір</p>
+    <h1>Кошик</h1>
+    <p data-cart-summary>Товари, готові до наступного тренування.</p>
+  </header>
+
+  <div class="cart-layout" data-cart-layout>
+    <section class="cart-items" aria-label="Товари в кошику" data-cart-items></section>
+
+    <aside class="cart-summary" aria-label="Підсумок замовлення">
+      <h2>Підсумок</h2>
+      <div class="summary-line">
+        <span>Проміжна сума</span>
+        <strong data-subtotal>0 ₴</strong>
+      </div>
+      <div class="summary-line">
+        <span>Доставка</span>
+        <span data-shipping>Розраховується під час оформлення</span>
+      </div>
+      <p class="shipping-hint" data-shipping-hint>Безкоштовна доставка від 3 000 ₴</p>
+      <div class="summary-total">
+        <span>Разом</span>
+        <strong data-total>0 ₴</strong>
+      </div>
+      <button class="button checkout-button" type="button" data-checkout>Перейти до оформлення</button>
+      <a class="continue-shopping" th:href="@{/catalog}" href="/catalog">Продовжити покупки&nbsp; →</a>
+      <p class="checkout-note" data-checkout-note aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <section class="cart-empty" data-empty hidden>
+    <div class="empty-mark" aria-hidden="true">＋</div>
+    <h2>Твій кошик поки порожній</h2>
+    <p>Знайди спорядження для наступного тренування.</p>
+    <a class="button empty-shop" th:href="@{/catalog}" href="/catalog">Перейти до магазину</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-intro">
+      <a th:href="@{/#top}" href="/#top" class="footer-brand">
+        <img th:src="@{/media/logo.png}" src="/media/logo.png" alt="TrainToFailure" />
+      </a>
+      <p>Для тих, хто виходить на тренування. Екіпірування для кожного руху й кожного раунду.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Магазин</h3>
+      <a th:href="@{/catalog}" href="/catalog">Усе спорядження</a>
+      <a th:href="@{/catalog}" href="/catalog">Єдиноборства</a>
+      <a th:href="@{/catalog}" href="/catalog">Взуття</a>
+      <a th:href="@{/catalog}" href="/catalog">Харчування й відновлення</a>
+    </div>
+    <div class="footer-col">
+      <h3>Допомога</h3>
+      <a th:href="@{/terms}" href="/terms">Доставка й повернення</a>
+      <a th:href="@{/terms}" href="/terms">Поширені запитання</a>
+    </div>
+    <div class="footer-col">
+      <h3>Стеж за нами</h3>
+      <a href="#instagram">Instagram ↗</a>
+      <a href="#tiktok">TikTok ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TrainToFailure. Усі права захищено.</span>
+    <nav>
+      <a th:href="@{/privacy}" href="/privacy">Конфіденційність</a>
+      <a th:href="@{/terms}" href="/terms">Умови</a>
+      <a th:href="@{/accessibility}" href="/accessibility">Доступність</a>
+    </nav>
+    <span>Україна · UAH ₴</span>
+  </div>
+</footer>
+
+<script th:src="@{/js/cart-cookie.js}" src="/js/cart-cookie.js" defer></script>
+<script th:src="@{/js/cart.js}" src="/js/cart.js" defer></script>
 </body>
 </html>

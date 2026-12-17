@@ -1,10 +1,140 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Оформлення замовлення — TrainToFailure" />
+  <title>Оформлення замовлення — TrainToFailure</title>
+  <link rel="stylesheet" th:href="@{/css/catalog.css}" />
+  <link rel="stylesheet" th:href="@{/css/checkout.css}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-$END$
+<div class="announcement" id="announcement">
+  Безкоштовна доставка від 3 000 ₴
+  <span aria-hidden="true">&nbsp;·&nbsp;</span>
+  <a th:href="@{/catalog}">Продовжити покупки</a>
+  <button class="announce-close" aria-label="Закрити повідомлення" onclick="document.getElementById('announcement').remove()">×</button>
+</div>
+
+<header class="header">
+  <nav class="nav" aria-label="Головна навігація">
+    <details class="locale-switch">
+      <summary>UA / UAH</summary>
+      <div class="locale-options">
+        <a th:href="@{/catalog}" lang="en">English · USD $</a>
+        <a th:href="@{/catalog}" lang="uk">Українська · UAH ₴</a>
+      </div>
+    </details>
+    <a th:href="@{/catalog}">Магазин</a>
+  </nav>
+  <a class="brand" th:href="@{/}" aria-label="TrainToFailure — головна">
+    <img th:src="@{/media/logo.png}" alt="TrainToFailure" />
+  </a>
+  <div class="nav header-right">
+    <a class="utility utility-account" th:href="@{/account}">Профіль</a>
+    <a class="icon-link" th:href="@{/cart}" aria-label="Кошик">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+      <span class="cart-count" data-cart-count th:text="${cartCount != null ? cartCount : 0}">0</span>
+    </a>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+  <a th:href="@{/catalog}">Магазин</a>
+  <a th:href="@{/account}">Профіль</a>
+</nav>
+
+<main class="checkout-main">
+  <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+    <a th:href="@{/}">Головна</a>
+    <span aria-hidden="true">/</span>
+    <a th:href="@{/cart}">Кошик</a>
+    <span aria-hidden="true">/</span>
+    <span>Оформлення</span>
+  </nav>
+
+  <header class="checkout-heading">
+    <p class="checkout-eyebrow">Ще один крок до тренування</p>
+    <h1>Оформлення замовлення</h1>
+    <p>Вкажи дані для доставки та перевір суму замовлення.</p>
+  </header>
+
+  <div class="checkout-layout">
+    <section class="checkout-card products-card" aria-labelledby="products-title">
+      <h2 id="products-title">Товари у замовленні</h2>
+      <div class="order-items" data-order-items>
+        <div class="order-item" th:each="item : ${orderItems}">
+          <img th:src="${item.image}" th:alt="${item.name}" />
+          <div class="order-item-copy">
+            <strong class="order-item-name" th:text="${item.name}">Назва товару</strong>
+            <span th:text="|Кількість: ${item.quantity}|">Кількість: 1</span>
+          </div>
+          <strong class="order-item-price" th:text="|${item.lineTotal} ₴|">0 ₴</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="checkout-card delivery-card" aria-labelledby="details-title">
+      <h2 id="details-title">Дані для доставки</h2>
+      <form class="checkout-form" data-checkout-form th:action="@{/order}" method="post">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="first-name">Ім’я</label>
+            <input id="first-name" name="firstName" type="text" autocomplete="given-name" required />
+          </div>
+          <div class="form-field">
+            <label for="last-name">Прізвище</label>
+            <input id="last-name" name="lastName" type="text" autocomplete="family-name" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="address">Адреса доставки</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Вулиця, будинок, квартира, місто" required />
+        </div>
+        <button class="button pay-button" type="submit">Перейти до оплати <span aria-hidden="true">→</span></button>
+        <p class="checkout-status" data-checkout-status role="status" aria-live="polite">
+          Перевір дані та перейди до оплати через Stripe.
+        </p>
+      </form>
+    </section>
+
+    <aside class="order-summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Твоє замовлення</h2>
+      <div class="order-summary-line">
+        <span>Товари</span>
+        <strong data-order-subtotal th:text="${subtotal != null ? subtotal + ' ₴' : '0 ₴'}">0 ₴</strong>
+      </div>
+      <div class="order-summary-line">
+        <span>Доставка</span>
+        <span data-order-shipping th:text="${shipping != null ? shipping : 'Безкоштовно'}">Безкоштовно</span>
+      </div>
+      <div class="order-total">
+        <span>Разом до сплати</span>
+        <strong data-order-total th:text="${total != null ? total + ' ₴' : '0 ₴'}">0 ₴</strong>
+      </div>
+      <a class="back-to-cart" th:href="@{/cart}">← Повернутися до кошика</a>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <span>© 2026 TrainToFailure. Усі права захищено.</span>
+    <nav>
+      <a th:href="@{/privacy}">Конфіденційність</a>
+      <a th:href="@{/terms}">Умови</a>
+      <a th:href="@{/accessibility}">Доступність</a>
+    </nav>
+    <span>Україна · UAH ₴</span>
+  </div>
+</footer>
+
+<script th:src="@{/js/product.js}"></script>
+<script th:src="@{/js/checkout.js}"></script>
+<script th:src="@{/js/cart-cookie.js}"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ public class ProductController {
         log.info("Log called method GetProductByID");
         try {
             return ResponseEntity.status(HttpStatus.OK)
-                    .body(productService.GetOrderByID(id));
+                    .body(productService.GetProductByID(id));
         } catch (NoSuchElementException e){
             return ResponseEntity.status(404 ).build();
         }

@@ -4,9 +4,9 @@ import kotsura.sport_store.orders.api.dto.OrderDto;
 import kotsura.sport_store.orders.service.OrderService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -42,14 +42,12 @@ public class OrderController {
         return ResponseEntity.ok(orderService.findAllOrders());
     }
 
-    @PostMapping()
-    public ResponseEntity<OrderDto> createNewOrder(
-            @RequestBody OrderDto orderToCreate
-    ) {
+    @PostMapping
+    public ResponseEntity<OrderDto> createNewOrder(@RequestBody OrderDto orderToCreate) {
         log.info("Log called method createNewOrder");
-        return ResponseEntity.status(HttpStatus.CREATED).body(orderService.createNewOrder(orderToCreate));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(orderService.createNewOrder(orderToCreate));
     }
-
     @PutMapping("/{id}")
     public ResponseEntity<OrderDto> updateOrder(
             @PathVariable("id") Long id,

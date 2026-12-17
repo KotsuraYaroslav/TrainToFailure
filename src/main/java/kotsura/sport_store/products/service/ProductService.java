@@ -23,7 +23,7 @@ public class ProductService {
     }
 
 
-    public ProductDto GetOrderByID(Long id) {
+    public ProductDto GetProductByID(Long id) {
         ProductEntity productEntity = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("No element with "+id+"ID"));
         return toDomainProduct(productEntity);
