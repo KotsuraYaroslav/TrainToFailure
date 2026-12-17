@@ -1,6 +1,7 @@
 package kotsura.sport_store.orders.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -14,15 +15,22 @@ import kotsura.sport_store.orders.model.OrderItem;
 import kotsura.sport_store.orders.repository.OrderRepository;
 import kotsura.sport_store.products.model.ProductEntity;
 import kotsura.sport_store.products.repository.ProductRepository;
+import kotsura.sport_store.users.model.UserEntity;
+import kotsura.sport_store.users.repository.UserRepository;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class OrderService {
     private final OrderRepository repository;
+    private final UserRepository userRepository;
     private final ProductRepository productRepository;
 
-    public OrderService(OrderRepository repository, ProductRepository productRepository){
+    public OrderService(OrderRepository repository, UserRepository userRepository, ProductRepository productRepository){
         this.repository = repository;
+        this.userRepository = userRepository;
         this.productRepository = productRepository;
     }
 
@@ -32,7 +40,10 @@ public class OrderService {
         return allEntities.stream().map(this::toDomainOrder).toList();
     }
 
+    @Transactional
     public OrderDto createNewOrder(OrderDto orderToCreate) {
+        UserEntity currentUser = getCurrentAuthenticatedUser();
+
         if (orderToCreate.id() != null){
             throw new IllegalArgumentException("Id should be empty");
         }
@@ -40,12 +51,19 @@ public class OrderService {
         if (orderToCreate.status() != null){
             throw new IllegalArgumentException("Status should be empty");
         }
+
+        List<OrderItem> items = toOrderItemAndDeductStock(orderToCreate.items());
+
+        BigDecimal totalAmount = items.stream()
+                .map(item -> item.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
         var entityToSave = new OrderEntity(
                 null,
-                orderToCreate.userID(),
-                toOrderItem(orderToCreate),
-                orderToCreate.orderDate(),
-                orderToCreate.totalAmount(),
+                currentUser.getId(),
+                items,
+                LocalDate.now(),
+                totalAmount,
                 OrderStatus.PENDING,
                 orderToCreate.shippingAddress()
         );
@@ -137,6 +155,31 @@ public class OrderService {
         })
                 .toList();
     }
+
+    private List<OrderItem> toOrderItemAndDeductStock(List<OrderItemsDto> itemsDto) {
+        return itemsDto.stream().map(dto -> {
+            if (dto.productId() == null || dto.quantity() <= 0) {
+                throw new IllegalArgumentException("Invalid productId or quantity");
+            }
+
+            ProductEntity product = productRepository.findById(dto.productId())
+                    .orElseThrow(() -> new EntityNotFoundException("Product not found: " + dto.productId()));
+
+            if (dto.quantity() > product.getStockQuantity()) {
+                throw new IllegalArgumentException(
+                        "Requested quantity (" + dto.quantity() + ") exceeds stock (" + product.getStockQuantity() +
+                                ") for product ID: " + product.getId()
+                );
+            }
+
+            product.setStockQuantity(product.getStockQuantity() - dto.quantity());
+            productRepository.save(product);
+
+            BigDecimal dbPrice = product.getPrice() != null ? product.getPrice() : BigDecimal.ZERO;
+            return new OrderItem(null, dto.productId(), dto.quantity(), dbPrice);
+        }).toList();
+    }
+
     @Transactional
     public OrderDto cancelOrder(Long id) {
         var orderEntity = repository.findById(id)
@@ -156,5 +199,14 @@ public class OrderService {
         orderEntity.setStatus(OrderStatus.valueOf("CANCELLED"));
         var cancelledOrder = repository.save(orderEntity);
         return toDomainOrder(cancelledOrder);
+    }
+
+    private UserEntity getCurrentAuthenticatedUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
+            throw new AccessDeniedException("User is not authenticated");
+        }
+        return userRepository.findByEmail(auth.getName())
+                .orElseThrow(() -> new EntityNotFoundException("User not found: " + auth.getName()));
     }
 }

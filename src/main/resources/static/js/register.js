@@ -20,7 +20,6 @@
         });
     }
 
-    // After a successful registration, sign the user in right away.
     async function autoLogin(email, password) {
         try {
             const res = await postJson(loginUrl, { email, password });
@@ -41,21 +40,21 @@
         status.textContent = '';
 
         const fd = new FormData(form);
-        const fullName = String(fd.get('fullName') || '').trim().replace(/\s+/g, ' ');
+        const name = String(fd.get('name') || '').trim().replace(/\s+/g, ' ');
+        const surname = String(fd.get('surname') || '').trim().replace(/\s+/g, ' ');
         const email = String(fd.get('email') || '').trim();
         const password = String(fd.get('password') || '');
         const confirm = String(fd.get('confirmPassword') || '');
         const address = String(fd.get('address') || '').trim();
 
-        // "Taras Lapa" -> name "Taras", surname "Lapa" (the backend stores them separately)
-        const parts = fullName.split(' ');
-        if (parts.length < 2) return say('Вкажи ім’я та прізвище через пробіл.', false);
+        if (!name) return say('Вкажи ім’я.', false);
+        if (!surname) return say('Вкажи прізвище.', false);
         if (!address) return say('Вкажи адресу доставки.', false);
         if (password !== confirm) return say('Паролі не збігаються.', false);
 
         const payload = {
-            name: parts[0],
-            surname: parts.slice(1).join(' '),
+            name,
+            surname,
             email,
             password,
             adress: address,

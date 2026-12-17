@@ -1,4 +1,4 @@
-package kotsura.sport_store.payment.api;
+package kotsura.sport_store.payment.api.dto;
 
 public record CheckoutSessionResponse(
         String sessionId,

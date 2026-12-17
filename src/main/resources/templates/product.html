@@ -1,10 +1,124 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>TrainToFailure</title>
+  <link rel="stylesheet" th:href="@{/css/catalog.css}" href="css/catalog.css" />
+  <link rel="stylesheet" th:href="@{/css/product.css}" href="css/product.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-$END$
+<div class="announcement" id="announcement">
+  Безкоштовна доставка від 3000 грн.
+  <span aria-hidden="true">&nbsp;·&nbsp;</span>
+  <a th:href="@{/catalog}" href="catalog.html">Усе спорядження</a>
+  <button class="announce-close" aria-label="Закрити оголошення" onclick="document.getElementById('announcement').remove()">×</button>
+</div>
+
+<header class="header">
+  <nav class="nav" aria-label="Головна навігація">
+    <details class="locale-switch">
+      <summary>UA / UAH</summary>
+      <div class="locale-options">
+        <a th:href="@{/catalog(lang='en')}" href="catalog.html" lang="en">English · USD $</a>
+        <a th:href="@{/catalog(lang='uk')}" href="catalog.html" lang="uk">Українська · UAH ₴</a>
+      </div>
+    </details>
+    <a th:href="@{/catalog}" href="catalog.html">Магазин</a>
+    <a th:href="@{/(lang='uk')} + '#story'" href="index.html#story">Про нас</a>
+  </nav>
+  <a class="brand" th:href="@{/(lang='uk')} + '#top'" href="index.html#top" aria-label="TrainToFailure — головна">
+    <img th:src="@{/media/logo.png}" src="media/logo.png" alt="TrainToFailure" />
+  </a>
+  <div class="nav header-right">
+    <a class="utility utility-account" th:href="@{/account}" href="account.html">Обліковий запис</a>
+    <a class="icon-link" th:href="@{/cart}" href="catalog.html" aria-label="Кошик">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+  </div>
+</header>
+
+<nav class="mobile-nav" aria-label="Мобільна навігація">
+  <a th:href="@{/catalog}" href="catalog.html">Магазин</a>
+  <a th:href="@{/(lang='uk')} + '#story'" href="index.html#story">Про нас</a>
+  <a th:href="@{/account}" href="account.html">Обліковий запис</a>
+</nav>
+
+<main class="product-main">
+  <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок">
+    <a th:href="@{/(lang='uk')}" href="index.html">Головна</a>
+    <span aria-hidden="true">/</span>
+    <a th:href="@{/catalog}" href="catalog.html">Усе спорядження</a>
+    <span aria-hidden="true">/</span>
+    <span data-product-breadcrumb th:text="${product != null ? product.name : 'Товар'}">Товар</span>
+  </nav>
+
+  <section class="product-detail" aria-labelledby="product-name">
+    <div class="product-photo">
+      <img
+              data-product-image
+              th:src="${product != null and product.image != null ? (product.image.startsWith('/') ? product.image : '/media/' + product.image) : '/media/everlast_boxing_gloves.png'}"
+              src="media/everlast_boxing_gloves.png"
+              th:alt="${product != null ? product.name : ''}"
+              alt=""
+      />
+    </div>
+    <div class="product-copy">
+      <p class="product-eyebrow" data-product-category th:text="${product != null and product.category != null ? product.category.name : 'Єдиноборства'}">Єдиноборства</p>
+      <h1 id="product-name" data-product-name th:text="${product != null ? product.name : 'Боксерські рукавички Everlast Pro Style'}">Боксерські рукавички Everlast Pro Style</h1>
+      <p class="product-price" data-product-price th:text="${product != null and product.price != null ? product.price + ' ₴' : '1 999 ₴'}">1 999 ₴</p>
+      <p class="product-description" data-product-description th:text="${product != null ? product.description : 'Зручні боксерські рукавички з надійною підтримкою зап’ястя для інтенсивних тренувань і спарингів.'}">Зручні боксерські рукавички з надійною підтримкою зап’ястя для інтенсивних тренувань і спарингів.</p>
+      <p class="product-detail-note">Створено для тренувань. Готові до наступного раунду.</p>
+      <button class="button button-outline product-buy" type="button" data-buy th:attr="data-product-id=${product != null ? product.id : null}">Додати в кошик</button>
+      <p class="product-feedback" role="status" aria-live="polite" data-feedback></p>
+      <a class="product-back" th:href="@{/catalog}" href="catalog.html">← Назад до спорядження</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-intro">
+      <a th:href="@{/(lang='uk')} + '#top'" href="index.html#top" class="footer-brand">
+        <img th:src="@{/media/logo.png}" src="media/logo.png" alt="TrainToFailure" />
+      </a>
+      <p>Для тих, хто виходить на тренування. Екіпірування для кожного руху й кожного раунду.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Магазин</h3>
+      <a th:href="@{/catalog}" href="catalog.html">Усе спорядження</a>
+      <a th:href="@{/catalog(category='martial-arts')}" href="catalog.html">Єдиноборства</a>
+      <a th:href="@{/catalog(category='footwear')}" href="catalog.html">Взуття</a>
+      <a th:href="@{/catalog(category='nutrition')}" href="catalog.html">Харчування й відновлення</a>
+    </div>
+    <div class="footer-col">
+      <h3>Допомога</h3>
+      <a th:href="@{/terms}" href="terms.html">Доставка й повернення</a>
+      <a th:href="@{/terms}" href="terms.html">Поширені запитання</a>
+    </div>
+    <div class="footer-col">
+      <h3>Стеж за нами</h3>
+      <a href="#instagram">Instagram ↗</a>
+      <a href="#tiktok">TikTok ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TrainToFailure. Усі права захищено.</span>
+    <nav>
+      <a th:href="@{/privacy}" href="privacy.html">Конфіденційність</a>
+      <a th:href="@{/terms}" href="terms.html">Умови</a>
+      <a th:href="@{/accessibility}" href="accessibility.html">Доступність</a>
+    </nav>
+    <span>Україна · UAH ₴</span>
+  </div>
+</footer>
+
+<script th:src="@{/js/cart-cookie.js}" src="js/cart-cookie.js" defer></script>
+<script th:src="@{/js/product.js}" src="product.js" defer></script>
 </body>
 </html>

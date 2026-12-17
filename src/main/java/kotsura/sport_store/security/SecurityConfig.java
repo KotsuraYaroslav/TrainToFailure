@@ -22,7 +22,7 @@ public class SecurityConfig {
     private final JwtFIlter jwtFIlter;
 
     @Bean
-    public PasswordEncoder passwordEncoder()  {
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
@@ -36,8 +36,28 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/css/**", "/media/**", "/js/**").permitAll()
-                        .requestMatchers("/", "/catalog", "/login", "/privacy", "/terms", "/accessibility", "/account", "/products", "/products/**").permitAll()
-                        .requestMatchers("/user/login", "/user/register", "/user/refresh").permitAll()
+                        .requestMatchers("/",
+                                "/catalog",
+                                "/login",
+                                "/privacy",
+                                "/terms",
+                                "/accessibility",
+                                "/account",
+                                "/products",
+                                "/products/**",
+                                "/product",
+                                "/product/**",
+                                "/cart",
+                                "/cart/**",
+                                "/checkout",
+                                "/api/cart/calculate",
+                                "/cart/calculate",
+                                "/api/cart/**",
+                                "/api/checkout",
+                                "/api/orders",
+                                "/api/payments/stripe/checkout-session/**").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .requestMatchers("/user/login", "/user/register", "/user/refresh", "/api/payments/stripe/webhook").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(e -> e

@@ -1,5 +1,6 @@
 package kotsura.sport_store.controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -44,5 +45,20 @@ public class PageController {
     @GetMapping("/accessibility")
     public String accessibility() {
         return "accessibility";
+    }
+
+    @GetMapping("/product")
+    public String product() {
+        return "product";
+    }
+
+    @GetMapping("/cart")
+    public String cartPage() {
+        return "cart";
+    }
+
+    @GetMapping("/checkout")
+    public String checkout() {
+        return "checkout";
     }
 }
