@@ -122,7 +122,6 @@
             image: imageSrc(p.image || p.imageUrl),
             category: categoryName,
             categorySlug: typeof cat === 'object' && cat ? (cat.slug || '') : '',
-            rating: Number(p.rating) || 0,
             outOfStock: p.stockQuantity != null && Number(p.stockQuantity) <= 0,
             badge: p.badge || null,
             order: index,
@@ -179,7 +178,6 @@
         card.appendChild(imageBox);
 
         const info = el('div', 'catalog-info');
-        if (p.rating > 0) info.appendChild(el('p', 'catalog-color', 'Рейтинг: ' + p.rating.toFixed(1) + ' ★'));
 
         const title = el('h2', null, p.name);
         if (p.description) title.title = p.description;
@@ -310,7 +308,6 @@
         }
     });
 
-    // ---------- init ----------
     async function init() {
         updateCartCount();
         try {

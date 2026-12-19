@@ -10,7 +10,6 @@ public record ProductDto (
     String description,
     String image,
     CategoryDto category,
-    float rating,
     int stockQuantity
 ){
 }
