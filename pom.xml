@@ -85,7 +85,7 @@
 		<dependency>
 			<groupId>com.stripe</groupId>
 			<artifactId>stripe-java</artifactId>
-			<version>25.6.0</version>
+			<version>35.0.0</version>
 		</dependency>
     </dependencies>
 

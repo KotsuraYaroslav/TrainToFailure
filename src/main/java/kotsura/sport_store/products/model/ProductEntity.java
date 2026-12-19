@@ -29,23 +29,19 @@ public class ProductEntity {
     @JoinColumn(name="category_id")
     private CategoryEntity category;
 
-    @Column(name="rating")
-    private float rating;
-
     @Column(name="stock_quantity")
     private int stockQuantity;
 
     public ProductEntity() {
     }
 
-    public ProductEntity(Long id, String name, BigDecimal price, String description, String image, CategoryEntity category, float rating, int stockQuantity) {
+    public ProductEntity(Long id, String name, BigDecimal price, String description, String image, CategoryEntity category, int stockQuantity) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
         this.image = image;
         this.category = category;
-        this.rating = rating;
         this.stockQuantity = stockQuantity;
     }
 
@@ -97,13 +93,6 @@ public class ProductEntity {
         this.category = category;
     }
 
-    public float getRating() {
-        return rating;
-    }
-
-    public void setRating(float rating) {
-        this.rating = rating;
-    }
 
     public int getStockQuantity() {
         return stockQuantity;

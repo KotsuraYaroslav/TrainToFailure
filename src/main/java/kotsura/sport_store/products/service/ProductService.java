@@ -46,7 +46,6 @@ public class ProductService {
                 product.getDescription(),
                 product.getImage(),
                 categoryDto,
-                product.getRating(),
                 product.getStockQuantity()
         );
     }

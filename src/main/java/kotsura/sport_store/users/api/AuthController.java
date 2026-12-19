@@ -31,7 +31,7 @@ public class AuthController {
             return ResponseEntity.ok(userService.login(dto));
         } catch (AuthenticationException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("message", "Неверная почта или пароль"));
+                    .body(Map.of("message", "Неправильна пошта або пароль"));
         }
     }
 

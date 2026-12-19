@@ -10,9 +10,12 @@ import jakarta.persistence.EntityNotFoundException;
 import kotsura.sport_store.orders.api.dto.OrderStatus;
 import kotsura.sport_store.orders.model.OrderEntity;
 import kotsura.sport_store.orders.repository.OrderRepository;
+import kotsura.sport_store.payment.api.StripePaymentController;
 import kotsura.sport_store.payment.api.dto.CheckoutSessionResponse;
 import kotsura.sport_store.users.model.UserEntity;
 import kotsura.sport_store.users.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -27,6 +30,7 @@ public class StripePaymentService {
 
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
+    public static final Logger log = LoggerFactory.getLogger(StripePaymentService.class);
 
     @Value("${app.base-url}")
     private String baseUrl;
@@ -112,6 +116,7 @@ public class StripePaymentService {
         } catch (SignatureVerificationException e) {
             throw new IllegalArgumentException("Invalid Stripe webhook signature", e);
         }
+        log.info("Webhook event received: " + event.getType());
 
         if ("checkout.session.completed".equals(event.getType())) {
             Session session = (Session) event.getDataObjectDeserializer()
@@ -127,8 +132,8 @@ public class StripePaymentService {
             OrderEntity order = orderRepository.findById(orderId)
                     .orElseThrow(() -> new EntityNotFoundException("Order not found: " + orderId));
 
-            if (order.getStatus() != OrderStatus.SUCCESSFUL) {
-                order.setStatus(OrderStatus.SUCCESSFUL);
+            if (order.getStatus() != OrderStatus.APPROVED) {
+                order.setStatus(OrderStatus.APPROVED);
                 orderRepository.save(order);
             }
         }
