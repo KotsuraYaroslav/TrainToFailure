@@ -48,12 +48,22 @@
         <h2 id="register-title">Створити профіль</h2>
         <form class="profile-form" data-auth-form data-auth-mode="register" data-auth-endpoint="/user/register">
             <label for="register-name">Ім’я</label>
-            <input id="register-name" name="name" type="text" autocomplete="given-name" minlength="2" maxlength="60" required />
+            <input id="register-name" name="name" type="text" autocomplete="given-name"
+                   minlength="2" maxlength="60"
+                   pattern="^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '\-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$"
+                   title="Ім’я може містити лише літери, пробіл або дефіс (без цифр)" required/>
+
             <label for="register-surname">Прізвище</label>
-            <input id="register-surname" name="surname" type="text" autocomplete="family-name" minlength="2" maxlength="60" required />
+            <input id="register-surname" name="surname" type="text" autocomplete="family-name"
+                   minlength="2" maxlength="60"
+                   pattern="^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '\-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$"
+                   title="Прізвище може містити лише літери, пробіл або дефіс (без цифр)" required/>
+
             <label for="register-email">Електронна пошта</label>
-            <input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email"
-                   required/>
+            <input id="register-email" name="email" type="email" placeholder="you@example.com"
+                   autocomplete="off" maxlength="120"
+                   pattern="^[A-Za-z][A-Za-z0-9._%+\-]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
+                   title="Введіть коректний email, наприклад name@example.com" required/>
             <label for="register-password">Пароль</label>
             <input id="register-password" name="password" type="password" placeholder="Щонайменше 8 символів"
                    autocomplete="new-password" minlength="8" required/>

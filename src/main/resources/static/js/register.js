@@ -34,6 +34,25 @@
             return false;
         }
     }
+    const NAME_REGEX = /^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$/;
+    const EMAIL_REGEX = /^[A-Za-z][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    function validateRegisterFields({ name, surname, email }) {
+        const cleanName = name.trim();
+        const cleanSurname = surname.trim();
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!NAME_REGEX.test(cleanName)) {
+            return "Ім'я може містити лише літери, пробіл або дефіс.";
+        }
+        if (!NAME_REGEX.test(cleanSurname)) {
+            return "Прізвище може містити лише літери, пробіл або дефіс.";
+        }
+        if (!EMAIL_REGEX.test(cleanEmail)) {
+            return "Введіть коректну електронну адресу (наприклад, name@example.com).";
+        }
+        return null;
+    }
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -42,7 +61,7 @@
         const fd = new FormData(form);
         const name = String(fd.get('name') || '').trim().replace(/\s+/g, ' ');
         const surname = String(fd.get('surname') || '').trim().replace(/\s+/g, ' ');
-        const email = String(fd.get('email') || '').trim();
+        const email = String(fd.get('email') || '').trim().toLowerCase();
         const password = String(fd.get('password') || '');
         const confirm = String(fd.get('confirmPassword') || '');
         const address = String(fd.get('address') || '').trim();
@@ -51,6 +70,11 @@
         if (!surname) return say('Вкажи прізвище.', false);
         if (!address) return say('Вкажи адресу доставки.', false);
         if (password !== confirm) return say('Паролі не збігаються.', false);
+
+        const fieldError = validateRegisterFields({ name, surname, email });
+        if (fieldError) {
+            return say(fieldError, false);
+        }
 
         const payload = {
             name,
@@ -77,7 +101,6 @@
                     : 'Перевір дані: коректна пошта та пароль від 8 символів.', false);
             }
             if (!res.ok) {
-                // full server answer in the browser console (F12) to help find the cause
                 console.error('Register failed:', res.status, await res.text());
                 return say('Помилка сервера (' + res.status + '). Спробуй пізніше.', false);
             }
